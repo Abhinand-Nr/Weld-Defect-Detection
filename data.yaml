@@ -1,0 +1,19 @@
+# YOLOv8 Weld Defect Dataset Configuration
+
+# Path configuration (using forward slashes for Windows compatibility in YOLO)
+path: c:/Users/abhin/OneDrive/Documents/Summer Internship/weld_defect_detection/data/processed
+train: images/train
+val: images/val
+test: images/test
+
+# Classes Configuration
+nc: 8
+names:
+  0: crack
+  1: porosity
+  2: undercut
+  3: burn_through
+  4: spatter
+  5: overlap
+  6: lack_of_fusion
+  7: slag_inclusion

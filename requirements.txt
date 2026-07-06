@@ -1,0 +1,15 @@
+# Core Deep Learning & Computer Vision
+ultralytics==8.4.70
+opencv-python-headless==4.13.0.92
+matplotlib==3.11.0
+numpy==2.4.4
+
+# Web Application & Data Analysis
+streamlit==1.58.0
+pandas==3.0.3
+
+# PDF Report Generation
+fpdf2==2.8.7
+
+# Image loading support
+Pillow==12.2.0

@@ -1,0 +1,50 @@
+# ── Python ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual Environment ─────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── YOLOv8 Training Outputs ─────────────────────────────
+# These are generated locally and are too large for GitHub
+runs/
+
+# ── Dataset (Too large for GitHub) ─────────────────────
+data/raw/
+data/processed/
+
+# ── Model Weights ───────────────────────────────────────
+# Commit only the final best.pt separately via Git LFS if needed
+*.pt
+*.onnx
+*.torchscript
+
+# ── OS Files ────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE / Editor ────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Jupyter Notebooks Checkpoints ───────────────────────
+.ipynb_checkpoints/
+
+# ── Temporary / Scratch Files ───────────────────────────
+scratch/
+*.tmp
+*.log
+
+# ── Distribution / Build ────────────────────────────────
+dist/
+build/
+*.egg-info/

@@ -20,10 +20,12 @@ data/raw/
 data/processed/
 
 # ── Model Weights ───────────────────────────────────────
-# Commit only the final best.pt separately via Git LFS if needed
-*.pt
-*.onnx
-*.torchscript
+# Exclude large training run weights
+runs/**/*.pt
+runs/**/*.onnx
+# Allow models/ directory (final curated weights for deployment)
+!models/
+!models/*.pt
 
 # ── OS Files ────────────────────────────────────────────
 .DS_Store

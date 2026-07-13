@@ -24,7 +24,7 @@ RUNS_DIR_BASELINE  = os.path.join(REPO_ROOT, "runs", "detect", "runs", "detect",
 # ── Page Config ──────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="Weld Defect Detection & Quality Certification System",
-    page_icon="👷",
+    page_icon="W",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -71,7 +71,7 @@ st.markdown("""
     """, unsafe_allow_html=True)
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
-st.sidebar.title("⚙️ Inspection Control Panel")
+st.sidebar.title("Inspection Control Panel")
 st.sidebar.markdown("---")
 
 model_choice = st.sidebar.selectbox(
@@ -94,7 +94,7 @@ conf_threshold = st.sidebar.slider(
 )
 
 st.sidebar.markdown("---")
-st.sidebar.subheader("📐 Quality Standards Applied")
+st.sidebar.subheader("Quality Standards Applied")
 st.sidebar.info("""
 **Zero-Tolerance (Immediate FAIL):**
 - Crack, Lack of Fusion, Burn-Through
@@ -110,19 +110,19 @@ st.sidebar.info("""
 """)
 
 # ── Main Title ────────────────────────────────────────────────────────────────
-st.title("👷 Weld Defect Detection & Quality Certification System")
+st.title("Weld Defect Detection & Quality Certification System")
 st.markdown(
     "An AI-driven inspection platform that identifies surface weld defects "
     "from imagery and automatically issues industrial safety compliance certificates."
 )
 
-tab1, tab2, tab3 = st.tabs(["🔍 Real-Time Inspection", "📊 Model Metrics", "📜 Compliance Standards"])
+tab1, tab2, tab3 = st.tabs(["Real-Time Inspection", "Model Metrics", "Compliance Standards"])
 
 # ═══════════════════════════════════════════════════════════════════
 # TAB 1 — REAL-TIME INSPECTION
 # ═══════════════════════════════════════════════════════════════════
 with tab1:
-    st.header("📸 Real-Time Weld Quality Auditing")
+    st.header("Real-Time Weld Quality Auditing")
     col_left, col_right = st.columns([1, 1])
 
     with col_left:
@@ -138,10 +138,10 @@ with tab1:
         st.subheader("AI Automated Diagnostics")
 
         if not uploaded_file:
-            st.info("💡 Upload a weld image on the left to trigger the AI inspection audit.")
+            st.info("Upload a weld image on the left to trigger the AI inspection audit.")
         elif not os.path.exists(MODEL_PATH):
             st.error(
-                f"🚨 Model weights not found at `{MODEL_PATH}`. "
+                f"Model weights not found at `{MODEL_PATH}`. "
                 "Make sure `models/best.pt` exists in the repository."
             )
         else:
@@ -164,12 +164,12 @@ with tab1:
                 status = report["status"]
                 if status == "PASS":
                     st.markdown(
-                        f'<div class="status-pass">✅ CERTIFIED — PASS (Compliant with Quality Specs)</div>',
+                        f'<div class="status-pass">CERTIFIED — PASS (Compliant with Quality Specs)</div>',
                         unsafe_allow_html=True
                     )
                 else:
                     st.markdown(
-                        f'<div class="status-fail">❌ REJECTED — FAIL (Defect Limit Exceeded)</div>',
+                        f'<div class="status-fail">REJECTED — FAIL (Defect Limit Exceeded)</div>',
                         unsafe_allow_html=True
                     )
 
@@ -180,13 +180,13 @@ with tab1:
 
                 # Failure reasons
                 if report["reasons"]:
-                    st.markdown("### 📝 Compliance Log:")
+                    st.markdown("### Compliance Log:")
                     for reason in report["reasons"]:
-                        icon = "❌" if "Critical" in reason else "⚠️"
+                        icon = "FAIL:" if "Critical" in reason else "WARNING:"
                         st.write(f"{icon} {reason}")
 
                 # Defect count table
-                st.markdown("### 🔢 Defect Summary")
+                st.markdown("### Defect Summary")
                 df = pd.DataFrame(
                     [(cls, cnt) for cls, cnt in report["defect_counts"].items()],
                     columns=["Defect Class", "Detected Count"]
@@ -198,7 +198,7 @@ with tab1:
                 certifier.generate_pdf_report(report, ann_path, pdf_path)
                 with open(pdf_path, "rb") as pdf_file:
                     st.download_button(
-                        label="📥 Download PDF Quality Certificate",
+                        label="Download PDF Quality Certificate",
                         data=pdf_file,
                         file_name=f"Certificate_{report['image_name']}.pdf",
                         mime="application/pdf"
@@ -208,7 +208,7 @@ with tab1:
 # TAB 2 — MODEL METRICS
 # ═══════════════════════════════════════════════════════════════════
 with tab2:
-    st.header("📈 Model Diagnostics & Training Curves")
+    st.header("Model Diagnostics & Training Curves")
     st.write(f"Active model: **{model_name_tag}**")
 
     # Metric cards
@@ -257,7 +257,7 @@ with tab2:
 # TAB 3 — COMPLIANCE STANDARDS
 # ═══════════════════════════════════════════════════════════════════
 with tab3:
-    st.header("📜 Industrial Compliance Specifications")
+    st.header("Industrial Compliance Specifications")
     st.write(
         "The certification logic mirrors the acceptance criteria defined in "
         "**AWS D1.1 Structural Welding Code** and **ISO 5817 Quality Level B**."

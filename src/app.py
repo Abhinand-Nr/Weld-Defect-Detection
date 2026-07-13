@@ -18,7 +18,7 @@ MODELS_DIR = os.path.join(REPO_ROOT, "models")
 OPTIMIZED_MODEL = os.path.join(MODELS_DIR, "best.pt")
 BASELINE_MODEL  = os.path.join(MODELS_DIR, "baseline.pt")
 
-RUNS_DIR_OPTIMIZED = os.path.join(REPO_ROOT, "runs", "detect", "runs", "detect", "weld_defect_optimized")
+RUNS_DIR_OPTIMIZED = os.path.join(REPO_ROOT, "runs", "detect", "runs", "detect", "weld_defect_extended")
 RUNS_DIR_BASELINE  = os.path.join(REPO_ROOT, "runs", "detect", "runs", "detect", "weld_defect_run")
 
 # ── Page Config ──────────────────────────────────────────────────────────────
@@ -85,7 +85,7 @@ if "Baseline" in model_choice:
     RUNS_DIR       = RUNS_DIR_BASELINE
 else:
     MODEL_PATH     = OPTIMIZED_MODEL
-    model_name_tag = "YOLOv8 Small — Optimized (50 Epochs, AdamW)"
+    model_name_tag = "YOLOv8 Small — Extended (100 Epochs, AdamW)"
     RUNS_DIR       = RUNS_DIR_OPTIMIZED
 
 conf_threshold = st.sidebar.slider(
@@ -214,13 +214,13 @@ with tab2:
     # Metric cards
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        st.markdown('<div class="metric-card"><h3>Precision</h3><h2>36.4%</h2><p>Baseline: 32.2%</p></div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-card"><h3>Precision</h3><h2>41.0%</h2><p>Baseline: 32.2%</p></div>', unsafe_allow_html=True)
     with c2:
-        st.markdown('<div class="metric-card"><h3>Recall</h3><h2>31.7%</h2><p>Baseline: 24.4%</p></div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-card"><h3>Recall</h3><h2>36.2%</h2><p>Baseline: 24.4%</p></div>', unsafe_allow_html=True)
     with c3:
-        st.markdown('<div class="metric-card"><h3>mAP@0.5</h3><h2>27.1%</h2><p>Baseline: 21.3%</p></div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-card"><h3>mAP@0.5</h3><h2>33.1%</h2><p>Baseline: 21.3%</p></div>', unsafe_allow_html=True)
     with c4:
-        st.markdown('<div class="metric-card"><h3>F1-Score</h3><h2>34.0%</h2><p>Baseline: 27.8%</p></div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-card"><h3>F1-Score</h3><h2>38.4%</h2><p>Baseline: 27.8%</p></div>', unsafe_allow_html=True)
 
     st.markdown("---")
 
@@ -228,9 +228,9 @@ with tab2:
     st.subheader("Per-Class mAP@0.5 (Optimized Model)")
     class_data = {
         "Class": ["crack", "porosity", "undercut", "burn_through", "spatter", "overlap", "lack_of_fusion", "slag_inclusion"],
-        "Precision": [0.294, 0.296, 0.382, 0.478, 0.392, 0.352, 0.391, 0.326],
-        "Recall":    [0.404, 0.416, 0.234, 0.490, 0.274, 0.369, 0.273, 0.073],
-        "mAP@0.5":  [0.294, 0.303, 0.211, 0.492, 0.236, 0.294, 0.272, 0.066],
+        "Precision": [0.426, 0.334, 0.416, 0.582, 0.383, 0.320, 0.417, 0.402],
+        "Recall":    [0.500, 0.377, 0.320, 0.597, 0.291, 0.354, 0.286, 0.171],
+        "mAP@0.5":  [0.372, 0.312, 0.292, 0.611, 0.279, 0.294, 0.321, 0.170],
         "Severity":  ["Critical","Medium","High","Critical","Low","Medium","Critical","High"],
     }
     st.dataframe(pd.DataFrame(class_data), use_container_width=True)

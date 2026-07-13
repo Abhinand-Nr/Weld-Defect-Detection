@@ -2,6 +2,8 @@
 
 An AI-driven computer vision system for automated weld defect detection, classification, and industrial quality certification.
 
+**Live Application:** [weld-defect-detection-nkv3dql4kr66sd9pucx9pn.streamlit.app](https://weld-defect-detection-nkv3dql4kr66sd9pucx9pn.streamlit.app/)
+
 ---
 
 ## Table of Contents

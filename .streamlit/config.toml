@@ -6,6 +6,6 @@ enableCORS = false
 [theme]
 primaryColor = "#028174"
 backgroundColor = "#FAFAF8"
-secondaryBackgroundColor = "#028174"
+secondaryBackgroundColor = "#F0FBF7"
 textColor = "#1F2937"
 font = "sans serif"

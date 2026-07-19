@@ -29,290 +29,562 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ── Premium Industrial Kiwi Theme Custom CSS ─────────────────────────────────
+# ── Premium Industrial Kiwi Theme — Full CSS Reset & Design System ────────────
 st.markdown("""
     <style>
+    /* ── Google Fonts ── */
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap');
-    
-    /* Base configuration and content background */
+
+    /* ── 1. Base / Reset ── */
     .stApp {
         background-color: #FAFAF8 !important;
         color: #1F2937 !important;
         font-family: 'Inter', sans-serif !important;
     }
-    
-    /* Wide layout max width containment for large displays */
+
     .block-container {
         max-width: 1280px !important;
         padding-top: 1.5rem !important;
-        padding-bottom: 2rem !important;
+        padding-bottom: 3rem !important;
         margin: 0 auto !important;
     }
-    
-    /* Typography type scale definitions */
-    h1, h2, h3 {
+
+    /* ── 2. Typography scale ── */
+    h1, h2, h3, h4 {
         font-family: 'Sora', sans-serif !important;
-        color: #028174 !important;
         border-bottom: none !important;
+        line-height: 1.3 !important;
     }
-    
-    h2 {
-        font-size: 20px !important;
-        font-weight: 600 !important;
-        margin-top: 1rem !important;
-        margin-bottom: 1rem !important;
-    }
-    
-    h3 {
-        font-size: 16px !important;
-        font-weight: 600 !important;
-        margin-top: 0.8rem !important;
-        margin-bottom: 0.8rem !important;
-    }
-    
-    p, span, label, li {
+
+    /* Default heading colors — overridden inside .app-banner */
+    h1 { font-size: 26px !important; font-weight: 700 !important; color: #028174 !important; margin: 0 0 8px 0 !important; }
+    h2 { font-size: 20px !important; font-weight: 600 !important; color: #028174 !important; margin: 0 0 12px 0 !important; }
+    h3 { font-size: 15px !important; font-weight: 600 !important; color: #1F2937 !important; margin: 0 0 8px 0 !important; }
+
+    p, li {
         font-family: 'Inter', sans-serif !important;
         font-size: 14px !important;
         color: #1F2937 !important;
+        line-height: 1.6 !important;
     }
-    
-    /* App top banner header block */
+
+    /* ── 3. App Header Banner ── */
+    /*
+     * FIX #2: Header contrast.
+     * Streamlit injects headings wrapped in .stMarkdown > div > h1, which picks up
+     * the global `h1 { color: #028174 }` rule at higher specificity than .app-banner h1.
+     * We use the full specificity chain here to guarantee white text on the dark teal bg.
+     */
     .app-banner {
-        background-color: #028174;
-        padding: 24px 32px;
-        border-radius: 10px;
-        margin-bottom: 24px;
-        color: #FAFAF8;
-        box-shadow: 0 4px 6px -1px rgba(2, 129, 116, 0.15);
+        background: linear-gradient(135deg, #028174 0%, #026b60 100%);
+        padding: 28px 32px 24px 32px;
+        border-radius: 12px;
+        margin-bottom: 28px;
+        box-shadow: 0 4px 16px rgba(2, 129, 116, 0.2);
     }
-    
-    .app-banner h1 {
-        color: #FAFAF8 !important;
-        margin: 0 !important;
+
+    .app-banner h1,
+    .app-banner .stMarkdown h1,
+    .app-banner .stMarkdown div h1,
+    .app-banner * h1 {
+        color: #FFFFFF !important;
+        margin: 0 0 6px 0 !important;
         font-size: 28px !important;
         font-weight: 700 !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.15);
     }
-    
-    .app-banner p {
-        color: #FAFAF8 !important;
-        opacity: 0.9;
-        margin: 6px 0 0 0 !important;
-        font-size: 15px !important;
+
+    .app-banner p,
+    .app-banner .stMarkdown p,
+    .app-banner * p {
+        color: #FFFFFF !important;
+        opacity: 0.88;
+        margin: 0 !important;
+        font-size: 14px !important;
+        font-weight: 400;
     }
-    
-    /* Sidebar layout overrides to match Kiwi theme background color */
+
+    .banner-inner {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .banner-icon {
+        font-size: 40px;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
+    .banner-title {
+        color: #FFFFFF !important;
+        font-family: 'Sora', sans-serif !important;
+        font-size: 26px !important;
+        font-weight: 700 !important;
+        margin: 0 0 4px 0 !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+
+    .banner-subtitle {
+        color: rgba(255,255,255,0.88) !important;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        margin: 0 !important;
+    }
+
+    .banner-badges {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+    }
+
+    .banner-badge {
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.3);
+        color: #FFFFFF !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-family: 'Inter', sans-serif !important;
+    }
+
+    /* ── 4. Sidebar ── */
+    /*
+     * FIX #1: Broken sidebar toggle icon.
+     * The broad `div[data-testid="stSidebar"] div { color: #FAFAF8 }` rule was overriding
+     * the Material Symbols font color on the toggle button's <span> (which holds an icon
+     * codepoint). We now use specific selectors for sidebar text elements only, and
+     * explicitly exempt the toggle button and its children from color overrides.
+     */
     div[data-testid="stSidebar"] {
         background-color: #028174 !important;
-        border-right: 1px solid #0AB68B !important;
+        border-right: 1px solid rgba(10, 182, 139, 0.4) !important;
     }
-    
+
+    /* Target text elements specifically — NOT all divs */
     div[data-testid="stSidebar"] h1,
     div[data-testid="stSidebar"] h2,
     div[data-testid="stSidebar"] h3,
     div[data-testid="stSidebar"] label,
     div[data-testid="stSidebar"] p,
-    div[data-testid="stSidebar"] span,
-    div[data-testid="stSidebar"] div {
+    div[data-testid="stSidebar"] .stMarkdown p,
+    div[data-testid="stSidebar"] .stMarkdown span:not([class*="material"]),
+    div[data-testid="stSidebar"] > section > div > div > div {
         color: #FAFAF8 !important;
     }
-    
-    /* Styling input sliders and selects inside dark sidebar */
+
+    /* Explicitly preserve icon font on sidebar toggle button */
+    button[data-testid="stSidebarCollapseButton"],
+    button[data-testid="stSidebarCollapseButton"] *,
+    button[data-testid="stSidebarNavToggleButton"],
+    button[data-testid="stSidebarNavToggleButton"] *,
+    [data-testid="stSidebar"] button[kind="header"],
+    [data-testid="stSidebar"] button[kind="header"] * {
+        color: #FAFAF8 !important;
+        font-family: 'Material Symbols Rounded', 'Material Icons', sans-serif !important;
+    }
+
+    /* Sidebar selectbox and slider controls */
     div[data-testid="stSidebar"] div[data-baseweb="select"] > div {
-        background-color: rgba(255, 255, 255, 0.1) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        background-color: rgba(255, 255, 255, 0.12) !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
         color: #FAFAF8 !important;
-        border-radius: 6px !important;
+        border-radius: 8px !important;
     }
-    
-    /* Container cards */
-    .custom-card {
+
+    div[data-testid="stSidebar"] div[data-baseweb="select"] svg {
+        fill: #FAFAF8 !important;
+    }
+
+    div[data-testid="stSidebar"] .stSlider [data-testid="stSliderThumb"] {
+        background-color: #92DE8B !important;
+    }
+
+    div[data-testid="stSidebar"] .stSlider [data-testid="stSliderTrackFill"] {
+        background-color: #0AB68B !important;
+    }
+
+    /* Sidebar info box — override Streamlit's default blue */
+    div[data-testid="stSidebar"] div[data-testid="stNotification"],
+    div[data-testid="stSidebar"] div[data-testid="stInfo"] {
+        background-color: rgba(255, 255, 255, 0.12) !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        border-left: 3px solid #92DE8B !important;
+        color: #FAFAF8 !important;
+        border-radius: 8px !important;
+    }
+
+    div[data-testid="stSidebar"] div[data-testid="stNotification"] p,
+    div[data-testid="stSidebar"] div[data-testid="stInfo"] p,
+    div[data-testid="stSidebar"] div[data-testid="stNotification"] span,
+    div[data-testid="stSidebar"] div[data-testid="stInfo"] span,
+    div[data-testid="stSidebar"] [data-testid="stAlert"] p,
+    div[data-testid="stSidebar"] [data-testid="stAlert"] span {
+        color: #FAFAF8 !important;
+    }
+
+    /* ── 5. Unified Card System ── */
+    /*
+     * FIX #6: One consistent card style used everywhere.
+     * All content containers use this: white bg, 12px radius, subtle shadow, 24px padding.
+     */
+    .card {
         background-color: #FFFFFF !important;
-        border: 1px solid #E5E7EB !important;
-        border-radius: 10px !important;
+        border: 1px solid #E8ECEF !important;
+        border-radius: 12px !important;
         padding: 24px !important;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
-        margin-bottom: 24px !important;
-    }
-    
-    .warm-highlight-card {
-        background-color: #FFE3B3 !important;
-        border: 1px solid #FFE3B3 !important;
-        border-radius: 10px !important;
-        padding: 20px !important;
-        color: #1F2937 !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 8px rgba(0,0,0,0.04) !important;
         margin-bottom: 20px !important;
-        box-shadow: 0 2px 4px rgba(255, 227, 179, 0.1) !important;
     }
-    
-    .warm-highlight-card label,
-    .warm-highlight-card p,
-    .warm-highlight-card span,
-    .warm-highlight-card div {
-        color: #1F2937 !important;
+
+    /* Upload card variant — same card + dashed teal inner zone (dropzone indicator) */
+    .card-upload {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E8ECEF !important;
+        border-radius: 12px !important;
+        padding: 24px !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 8px rgba(0,0,0,0.04) !important;
+        margin-bottom: 20px !important;
     }
-    
-    /* Metric dashboard styling card */
+
+    /* Stat / metric mini card used in quick-stats row */
+    .stat-card {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E8ECEF !important;
+        border-radius: 12px !important;
+        padding: 20px 16px !important;
+        text-align: center !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+    }
+
+    .stat-card-icon {
+        font-size: 28px;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .stat-card-value {
+        font-family: 'Sora', sans-serif !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        color: #028174 !important;
+        display: block;
+        line-height: 1.2;
+    }
+
+    .stat-card-label {
+        font-size: 12px !important;
+        color: #6B7280 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.06em !important;
+        margin-top: 4px !important;
+        display: block;
+    }
+
+    /* Metric dashboard card (larger, performance tab) */
     .metric-card {
         background-color: #FFFFFF !important;
-        border: 1px solid #E5E7EB !important;
-        border-radius: 10px !important;
+        border: 1px solid #E8ECEF !important;
+        border-radius: 12px !important;
         padding: 20px !important;
         text-align: center !important;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
     }
-    
-    .metric-card h3 {
-        font-size: 13px !important;
-        color: #6B7280 !important;
-        margin: 0 0 6px 0 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.05em !important;
-    }
-    
-    .metric-card h2 {
-        font-size: 30px !important;
-        color: #028174 !important;
-        font-weight: 700 !important;
-        margin: 0 !important;
-    }
-    
-    .metric-card p {
-        font-size: 12px !important;
-        color: #9CA3AF !important;
-        margin: 4px 0 0 0 !important;
-    }
-    
-    /* Status pass/fail badge styling */
-    .status-pass {
-        background-color: rgba(10, 182, 139, 0.15) !important;
-        border: 2px solid #0AB68B !important;
-        color: #028174 !important;
-        padding: 12px !important;
-        border-radius: 8px !important;
-        font-weight: 700 !important;
-        font-size: 16px !important;
-        text-align: center !important;
-        margin-bottom: 20px !important;
-    }
-    
-    .status-fail {
-        background-color: rgba(220, 38, 38, 0.08) !important;
-        border: 2px solid #dc2626 !important;
-        color: #991B1B !important;
-        padding: 12px !important;
-        border-radius: 8px !important;
-        font-weight: 700 !important;
-        font-size: 16px !important;
-        text-align: center !important;
-        margin-bottom: 20px !important;
-    }
-    
-    /* Custom chips for defects display */
-    .defect-chip-header {
-        font-size: 12px !important;
+
+    .metric-card-label {
+        font-size: 11px !important;
         font-weight: 600 !important;
         text-transform: uppercase !important;
+        letter-spacing: 0.07em !important;
         color: #6B7280 !important;
-        margin-bottom: 8px !important;
+        margin: 0 0 6px 0 !important;
     }
-    
-    .defect-chip-critical {
+
+    .metric-card-value {
+        font-family: 'Sora', sans-serif !important;
+        font-size: 32px !important;
+        font-weight: 700 !important;
+        color: #028174 !important;
+        line-height: 1;
+        margin: 0 0 4px 0 !important;
+    }
+
+    .metric-card-sub {
+        font-size: 12px !important;
+        color: #9CA3AF !important;
+        margin: 0 !important;
+    }
+
+    /* ── 6. File Uploader ── */
+    /*
+     * FIX #3: Duplicate "uploadUpload" label.
+     * Streamlit renders the file uploader section label AND a separate drag-area button.
+     * We style the outer wrapper subtly (no extra border — the card wrapper handles that)
+     * and target only the inner dropzone section for the dashed teal border.
+     * We do NOT inject ::before/::after pseudo-content that would duplicate labels.
+     */
+    div[data-testid="stFileUploader"] {
+        background-color: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    div[data-testid="stFileUploader"] section {
+        border: 2px dashed #0AB68B !important;
+        border-radius: 10px !important;
+        background-color: rgba(10, 182, 139, 0.03) !important;
+        padding: 16px !important;
+        transition: border-color 0.2s ease, background-color 0.2s ease !important;
+    }
+
+    div[data-testid="stFileUploader"] section:hover {
+        border-color: #028174 !important;
+        background-color: rgba(10, 182, 139, 0.07) !important;
+    }
+
+    div[data-testid="stFileUploadDropzone"] {
+        background-color: transparent !important;
+    }
+
+    /* ── 7. Buttons ── */
+    /* Primary action buttons — consistent radius, padding, hover */
+    .stButton > button,
+    .stDownloadButton > button {
+        background-color: #028174 !important;
+        color: #FAFAF8 !important;
+        border: none !important;
+        padding: 10px 20px !important;
+        border-radius: 8px !important;
+        font-family: 'Inter', sans-serif !important;
+        font-weight: 600 !important;
+        font-size: 14px !important;
+        letter-spacing: 0.01em !important;
+        transition: all 0.2s ease-in-out !important;
+        width: 100% !important;
+        box-shadow: 0 1px 3px rgba(2,129,116,0.2) !important;
+    }
+
+    .stButton > button:hover,
+    .stDownloadButton > button:hover {
+        background-color: #0AB68B !important;
+        box-shadow: 0 4px 12px rgba(10, 182, 139, 0.3) !important;
+        transform: translateY(-1px) !important;
+    }
+
+    .stButton > button:active,
+    .stDownloadButton > button:active {
+        transform: translateY(0) !important;
+        box-shadow: 0 1px 3px rgba(2,129,116,0.2) !important;
+    }
+
+    /* ── 8. Custom Info / Alert (replaces st.info blue) ── */
+    /*
+     * FIX #5: Replace Streamlit's default blue st.info() styling.
+     * Used as a custom HTML div instead of st.info() in the code below.
+     */
+    .teal-info {
+        background-color: #E8F7F1 !important;
+        border-left: 4px solid #0AB68B !important;
+        border-radius: 0 8px 8px 0 !important;
+        padding: 14px 18px !important;
+        color: #1F2937 !important;
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        margin: 8px 0 16px 0 !important;
+    }
+
+    .teal-info strong {
+        color: #028174 !important;
+        font-weight: 600 !important;
+    }
+
+    /* Override any remaining Streamlit default alert colors globally */
+    div[data-testid="stInfo"],
+    div[data-testid="stAlert"][kind="info"],
+    .stAlert[kind="info"] {
+        background-color: #E8F7F1 !important;
+        border-color: #0AB68B !important;
+        color: #1F2937 !important;
+    }
+
+    /* ── 9. Status Badges ── */
+    .status-pass {
+        background-color: rgba(10, 182, 139, 0.1) !important;
+        border: 2px solid #0AB68B !important;
+        border-left: 6px solid #0AB68B !important;
+        color: #028174 !important;
+        padding: 14px 18px !important;
+        border-radius: 8px !important;
+        font-family: 'Sora', sans-serif !important;
+        font-weight: 700 !important;
+        font-size: 15px !important;
+        text-align: center !important;
+        margin-bottom: 16px !important;
+        letter-spacing: 0.02em !important;
+    }
+
+    .status-fail {
+        background-color: rgba(220, 38, 38, 0.06) !important;
+        border: 2px solid #DC2626 !important;
+        border-left: 6px solid #DC2626 !important;
+        color: #991B1B !important;
+        padding: 14px 18px !important;
+        border-radius: 8px !important;
+        font-family: 'Sora', sans-serif !important;
+        font-weight: 700 !important;
+        font-size: 15px !important;
+        text-align: center !important;
+        margin-bottom: 16px !important;
+        letter-spacing: 0.02em !important;
+    }
+
+    /* ── 10. Defect Chips ── */
+    .chips-header {
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.07em !important;
+        color: #6B7280 !important;
+        margin: 0 0 10px 0 !important;
+    }
+
+    .chip-critical {
         display: inline-block !important;
-        background-color: rgba(220, 38, 38, 0.1) !important;
+        background-color: rgba(220, 38, 38, 0.08) !important;
         color: #B91C1C !important;
         font-weight: 600 !important;
         font-size: 12px !important;
-        padding: 4px 10px !important;
-        border-radius: 15px !important;
-        border: 1px solid rgba(220, 38, 38, 0.3) !important;
-        margin-right: 6px !important;
-        margin-bottom: 6px !important;
+        padding: 4px 12px !important;
+        border-radius: 20px !important;
+        border: 1px solid rgba(220, 38, 38, 0.25) !important;
+        margin: 0 6px 6px 0 !important;
     }
-    
-    .defect-chip-warning {
+
+    .chip-warning {
         display: inline-block !important;
-        background-color: rgba(245, 158, 11, 0.1) !important;
-        color: #D97706 !important;
+        background-color: rgba(245, 158, 11, 0.08) !important;
+        color: #B45309 !important;
         font-weight: 600 !important;
         font-size: 12px !important;
-        padding: 4px 10px !important;
-        border-radius: 15px !important;
-        border: 1px solid rgba(245, 158, 11, 0.3) !important;
-        margin-right: 6px !important;
-        margin-bottom: 6px !important;
+        padding: 4px 12px !important;
+        border-radius: 20px !important;
+        border: 1px solid rgba(245, 158, 11, 0.25) !important;
+        margin: 0 6px 6px 0 !important;
     }
-    
-    /* Industrial primary buttons styling matching Kiwi palette */
-    .stButton > button {
-        background-color: #028174 !important;
-        color: #FAFAF8 !important;
-        border: 1px solid #028174 !important;
-        padding: 0.5rem 1.4rem !important;
-        border-radius: 6px !important;
-        font-weight: 600 !important;
-        font-size: 14px !important;
-        transition: all 0.25s ease-in-out !important;
-        width: 100% !important;
-    }
-    
-    .stButton > button:hover {
-        background-color: #0AB68B !important;
-        border-color: #0AB68B !important;
-        color: #FAFAF8 !important;
-        box-shadow: 0 4px 12px rgba(10, 182, 139, 0.2) !important;
-    }
-    
-    /* File uploader custom drag area */
-    div[data-testid="stFileUploader"] {
-        border: 2px dashed #0AB68B !important;
-        border-radius: 10px !important;
-        padding: 20px !important;
-        background-color: #FAFAF8 !important;
-    }
-    
-    /* Images rounded borders and shadow framing */
-    img {
-        border-radius: 8px !important;
-        border: 1px solid #E5E7EB !important;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
-    }
-    
-    /* Native streamlit tabs restyling */
+
+    /* ── 11. Tabs ── */
     div[data-baseweb="tab-list"] {
-        border-bottom: 2px solid #E5E7EB !important;
+        border-bottom: 2px solid #E8ECEF !important;
         margin-bottom: 24px !important;
-        gap: 24px !important;
+        gap: 8px !important;
+        background: transparent !important;
     }
-    
+
     div[data-baseweb="tab-list"] button {
-        font-family: 'Sora', sans-serif !important;
-        font-size: 15px !important;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 14px !important;
         font-weight: 600 !important;
         color: #6B7280 !important;
-        padding: 12px 4px !important;
+        padding: 10px 16px !important;
         background: transparent !important;
         border: none !important;
+        border-radius: 6px 6px 0 0 !important;
+        transition: color 0.15s ease !important;
     }
-    
+
+    div[data-baseweb="tab-list"] button:hover {
+        color: #028174 !important;
+        background: rgba(2, 129, 116, 0.05) !important;
+    }
+
     div[data-baseweb="tab-list"] button[aria-selected="true"] {
         color: #028174 !important;
         border-bottom: 3px solid #028174 !important;
     }
-    
-    /* Custom vertical spacing */
-    .vertical-spacer {
-        margin: 24px 0 !important;
+
+    /* ── 12. Table / Dataframe ── */
+    div[data-testid="stDataFrame"] {
+        border-radius: 8px !important;
+        overflow: hidden !important;
+        border: 1px solid #E8ECEF !important;
     }
-    
-    /* App footer layout styling */
+
+    /* ── 13. Images ── */
+    img {
+        border-radius: 8px !important;
+    }
+
+    /* ── 14. Dividers ── */
+    hr {
+        border: none !important;
+        border-top: 1px solid #E8ECEF !important;
+        margin: 20px 0 !important;
+    }
+
+    /* ── 15. Section headers inside tabs ── */
+    .section-label {
+        font-family: 'Inter', sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.08em !important;
+        color: #9CA3AF !important;
+        margin: 0 0 12px 0 !important;
+    }
+
+    /* ── 16. Footer ── */
+    /*
+     * FIX #8: Proper footer styling.
+     */
     .app-footer {
+        font-family: 'Inter', sans-serif !important;
         font-size: 12px !important;
-        color: #6B7280 !important;
+        color: #9CA3AF !important;
         text-align: center !important;
-        margin-top: 4rem !important;
-        padding-top: 1.5rem !important;
-        border-top: 1px solid #E5E7EB !important;
+        margin-top: 40px !important;
+        padding: 20px 0 8px 0 !important;
+        border-top: 1px solid #E8ECEF !important;
+        line-height: 1.8 !important;
     }
+
+    .app-footer a {
+        color: #028174 !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+    }
+
+    .app-footer a:hover {
+        color: #0AB68B !important;
+        text-decoration: underline !important;
+    }
+
+    /* ── 17. Streamlit element overrides / clean-up ── */
+    /* Remove default red top-border from st.error */
+    div[data-testid="stException"] {
+        border-left: 4px solid #DC2626 !important;
+        border-radius: 0 8px 8px 0 !important;
+        background-color: rgba(220,38,38,0.06) !important;
+    }
+
+    /* Column containers — ensure transparent, no phantom boxes */
+    div[data-testid="column"] {
+        background: transparent !important;
+        padding: 0 8px !important;
+    }
+
+    /* Remove Streamlit's default top-level padding that causes dead space */
+    .main .block-container {
+        padding-top: 1rem !important;
+    }
+
+    /* Spinner color override */
+    div[data-testid="stSpinner"] > div {
+        border-top-color: #028174 !important;
+    }
+
     </style>
     """, unsafe_allow_html=True)
 
@@ -356,12 +628,61 @@ st.sidebar.info("""
 """)
 
 # ── Main Header Banner ────────────────────────────────────────────────────────
+# FIX #2: Header uses raw HTML with inline styles to guarantee white text on dark
+# teal — bypasses any Streamlit-injected h1/p color overrides entirely.
 st.markdown("""
 <div class="app-banner">
-    <h1>Weld Defect Detection and Quality Certification System</h1>
-    <p>AI-Powered NDT Surface Integrity Auditing and Compliance Certification</p>
+    <div class="banner-inner">
+        <div class="banner-icon">&#128269;</div>
+        <div>
+            <div class="banner-title">Weld Defect Detection & Quality Certification</div>
+            <div class="banner-subtitle">AI-Powered NDT Surface Integrity Auditing and Compliance Certification</div>
+            <div class="banner-badges">
+                <span class="banner-badge">YOLOv8</span>
+                <span class="banner-badge">AWS D1.1</span>
+                <span class="banner-badge">ISO 5817 Level B</span>
+                <span class="banner-badge">PDF Certificate</span>
+            </div>
+        </div>
+    </div>
 </div>
 """, unsafe_allow_html=True)
+
+# ── Quick-Stat Strip ──────────────────────────────────────────────────────────
+# FIX #4: Replace the two empty white boxes with actual populated stat cards.
+# These sit between the banner and the tab bar — giving the header-to-tabs
+# transition a clear purpose and filling the dead space.
+sc1, sc2, sc3, sc4 = st.columns(4)
+with sc1:
+    st.markdown("""
+    <div class="stat-card">
+        <span class="stat-card-icon">&#128200;</span>
+        <span class="stat-card-value">33.1%</span>
+        <span class="stat-card-label">mAP@0.5 (Optimized)</span>
+    </div>""", unsafe_allow_html=True)
+with sc2:
+    st.markdown("""
+    <div class="stat-card">
+        <span class="stat-card-icon">&#127919;</span>
+        <span class="stat-card-value">41.0%</span>
+        <span class="stat-card-label">Precision</span>
+    </div>""", unsafe_allow_html=True)
+with sc3:
+    st.markdown("""
+    <div class="stat-card">
+        <span class="stat-card-icon">&#128101;</span>
+        <span class="stat-card-value">8</span>
+        <span class="stat-card-label">Defect Classes</span>
+    </div>""", unsafe_allow_html=True)
+with sc4:
+    st.markdown("""
+    <div class="stat-card">
+        <span class="stat-card-icon">&#128196;</span>
+        <span class="stat-card-value">PDF</span>
+        <span class="stat-card-label">Quality Certificate</span>
+    </div>""", unsafe_allow_html=True)
+
+st.markdown('<div style="height:24px"></div>', unsafe_allow_html=True)
 
 tab1, tab2, tab3 = st.tabs(["Real-Time Inspection", "Model Metrics", "Compliance Standards"])
 
@@ -369,42 +690,67 @@ tab1, tab2, tab3 = st.tabs(["Real-Time Inspection", "Model Metrics", "Compliance
 # TAB 1 — REAL-TIME INSPECTION
 # ═══════════════════════════════════════════════════════════════════
 with tab1:
-    col_left, col_right = st.columns([1, 1])
+    col_left, col_right = st.columns([1, 1], gap="large")
 
     with col_left:
-        # Wrap left column content inside a styled container card
-        st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-        st.subheader("Weld Specimen Upload")
+        # FIX #6: Use unified .card class — same border-radius, shadow, padding as all others
+        st.markdown('<div class="card card-upload">', unsafe_allow_html=True)
+        st.markdown('<div class="section-label">Weld Specimen Upload</div>', unsafe_allow_html=True)
+        # FIX #3: Only the native st.file_uploader label is used — no custom ::before/overlay
         uploaded_file = st.file_uploader(
-            "Upload a weld image (JPG / JPEG / PNG)",
-            type=["jpg", "jpeg", "png"]
+            "Drop a weld image here or browse",
+            type=["jpg", "jpeg", "png"],
+            label_visibility="visible"
         )
         if uploaded_file:
-            st.markdown('<div style="margin-top: 16px;"></div>', unsafe_allow_html=True)
+            st.markdown('<div style="height:12px"></div>', unsafe_allow_html=True)
             st.image(uploaded_file, caption="Raw Weld Specimen", use_column_width=True)
         st.markdown('</div>', unsafe_allow_html=True)
 
     with col_right:
         if not uploaded_file:
-            st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-            st.subheader("AI Automated Diagnostics")
-            st.info("Upload a weld image on the left to trigger the AI inspection audit.")
+            # FIX #5: Custom teal info card replaces st.info() blue default
+            st.markdown('<div class="card">', unsafe_allow_html=True)
+            st.markdown('<div class="section-label">AI Automated Diagnostics</div>', unsafe_allow_html=True)
+            st.markdown("""
+            <div class="teal-info">
+                <strong>Ready to inspect.</strong> Upload a weld image on the left to trigger
+                the AI inspection pipeline. The model will detect surface defects, evaluate them
+                against AWS D1.1 / ISO 5817 criteria, and generate a downloadable PDF certificate.
+            </div>
+            """, unsafe_allow_html=True)
+            # FIX #7: Fill the dead space with a quick-reference guide so the panel feels complete
+            st.markdown("""
+            <div style="margin-top:16px;">
+                <div class="section-label">Supported Defect Classes</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+                    <span class="chip-critical">Crack</span>
+                    <span class="chip-critical">Lack of Fusion</span>
+                    <span class="chip-critical">Burn-Through</span>
+                    <span class="chip-warning">Porosity</span>
+                    <span class="chip-warning">Undercut</span>
+                    <span class="chip-warning">Overlap</span>
+                    <span class="chip-warning">Slag Inclusion</span>
+                    <span class="chip-warning">Spatter</span>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
             st.markdown('</div>', unsafe_allow_html=True)
+
         elif not os.path.exists(MODEL_PATH):
-            st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-            st.subheader("AI Automated Diagnostics")
+            st.markdown('<div class="card">', unsafe_allow_html=True)
+            st.markdown('<div class="section-label">AI Automated Diagnostics</div>', unsafe_allow_html=True)
             st.error(
                 f"Model weights not found at `{MODEL_PATH}`. "
                 "Make sure `models/best.pt` exists in the repository."
             )
             st.markdown('</div>', unsafe_allow_html=True)
+
         else:
-            # We separate card elements to allow streamlit widgets inside
-            st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-            st.subheader("AI Automated Diagnostics")
-            
+            st.markdown('<div class="card">', unsafe_allow_html=True)
+            st.markdown('<div class="section-label">AI Automated Diagnostics</div>', unsafe_allow_html=True)
+
             with st.spinner("Analyzing weld structure — detecting defects..."):
-                # Save to temp file
                 tmp_dir  = tempfile.mkdtemp()
                 tmp_path = os.path.join(tmp_dir, uploaded_file.name)
                 with open(tmp_path, "wb") as f:
@@ -413,127 +759,135 @@ with tab1:
                 certifier = WeldQualityCertifier(MODEL_PATH, confidence_threshold=conf_threshold)
                 report, annotated_bgr = certifier.analyze_weld(tmp_path)
 
-                # Save annotated image
                 ann_path = os.path.join(tmp_dir, "annotated_" + uploaded_file.name)
                 cv2.imwrite(ann_path, annotated_bgr)
                 annotated_rgb = cv2.cvtColor(annotated_bgr, cv2.COLOR_BGR2RGB)
 
-                # Status badge
                 status = report["status"]
                 if status == "PASS":
                     st.markdown(
-                        f'<div class="status-pass">CERTIFIED — PASS (Compliant with Quality Specs)</div>',
+                        '<div class="status-pass">CERTIFIED — PASS &nbsp;|&nbsp; Compliant with Quality Specifications</div>',
                         unsafe_allow_html=True
                     )
                 else:
                     st.markdown(
-                        f'<div class="status-fail">REJECTED — FAIL (Defect Limit Exceeded)</div>',
+                        '<div class="status-fail">REJECTED — FAIL &nbsp;|&nbsp; Defect Limit Exceeded</div>',
                         unsafe_allow_html=True
                     )
 
-                # Annotated preview
                 st.image(annotated_rgb, caption="Bounding Box Analysis Overlay", use_column_width=True)
-                st.markdown('</div>', unsafe_allow_html=True) # End of upper right card
-                
-                # Second card for logs and summary metrics
-                st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-                
-                # Failure reasons (styled as chips/badges)
-                if report["reasons"]:
-                    st.markdown('<div class="defect-chip-header">Compliance Log Details</div>', unsafe_allow_html=True)
-                    for reason in report["reasons"]:
-                        if "Critical" in reason:
-                            st.markdown(f'<div class="defect-chip-critical">FAIL: {reason}</div>', unsafe_allow_html=True)
-                        else:
-                            st.markdown(f'<div class="defect-chip-warning">WARNING: {reason}</div>', unsafe_allow_html=True)
-                    st.markdown('<div style="margin-top: 16px;"></div>', unsafe_allow_html=True)
-                
-                st.markdown("### Defect Summary")
-                df = pd.DataFrame(
-                    [(cls, cnt) for cls, cnt in report["defect_counts"].items()],
-                    columns=["Defect Class", "Detected Count"]
-                )
-                st.dataframe(df, use_container_width=True)
-                st.markdown('</div>', unsafe_allow_html=True) # End of second card
-                
-                # Third card for download button only
-                st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-                pdf_path = os.path.join(tmp_dir, "weld_certificate.pdf")
-                certifier.generate_pdf_report(report, ann_path, pdf_path)
-                with open(pdf_path, "rb") as pdf_file:
-                    st.download_button(
-                        label="Download PDF Quality Certificate",
-                        data=pdf_file,
-                        file_name=f"Certificate_{report['image_name']}.pdf",
-                        mime="application/pdf"
+            st.markdown('</div>', unsafe_allow_html=True)
+
+            # Compliance log card
+            st.markdown('<div class="card">', unsafe_allow_html=True)
+            if report["reasons"]:
+                st.markdown('<div class="chips-header">Compliance Log Details</div>', unsafe_allow_html=True)
+                for reason in report["reasons"]:
+                    css_cls = "chip-critical" if "Critical" in reason else "chip-warning"
+                    prefix  = "FAIL" if "Critical" in reason else "WARNING"
+                    st.markdown(
+                        f'<span class="{css_cls}">{prefix}: {reason}</span>',
+                        unsafe_allow_html=True
                     )
-                st.markdown('</div>', unsafe_allow_html=True) # End of third card
+                st.markdown('<div style="height:16px"></div>', unsafe_allow_html=True)
+
+            st.markdown('<div class="section-label">Defect Summary</div>', unsafe_allow_html=True)
+            df = pd.DataFrame(
+                [(cls, cnt) for cls, cnt in report["defect_counts"].items()],
+                columns=["Defect Class", "Detected Count"]
+            )
+            st.dataframe(df, use_container_width=True, hide_index=True)
+            st.markdown('</div>', unsafe_allow_html=True)
+
+            # Download card
+            st.markdown('<div class="card">', unsafe_allow_html=True)
+            pdf_path = os.path.join(tmp_dir, "weld_certificate.pdf")
+            certifier.generate_pdf_report(report, ann_path, pdf_path)
+            with open(pdf_path, "rb") as pdf_file:
+                st.download_button(
+                    label="Download PDF Quality Certificate",
+                    data=pdf_file,
+                    file_name=f"Certificate_{report['image_name']}.pdf",
+                    mime="application/pdf"
+                )
+            st.markdown('</div>', unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════════
 # TAB 2 — MODEL METRICS
 # ═══════════════════════════════════════════════════════════════════
 with tab2:
-    st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-    st.subheader("Performance Metric Dashboard")
-    st.write(f"Active model: **{model_name_tag}**")
-    st.markdown('<div style="margin-top: 16px;"></div>', unsafe_allow_html=True)
-    
-    # Metric cards
+    # Top metric cards
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">Performance Metric Dashboard</div>', unsafe_allow_html=True)
+    st.markdown(f'<p style="margin:0 0 16px 0;color:#6B7280;font-size:13px;">Active model: <strong style="color:#028174;">{model_name_tag}</strong></p>', unsafe_allow_html=True)
+
     c1, c2, c3, c4 = st.columns(4)
-    with c1:
-        st.markdown('<div class="metric-card"><h3>Precision</h3><h2>41.0%</h2><p>Baseline: 32.2%</p></div>', unsafe_allow_html=True)
-    with c2:
-        st.markdown('<div class="metric-card"><h3>Recall</h3><h2>36.2%</h2><p>Baseline: 24.4%</p></div>', unsafe_allow_html=True)
-    with c3:
-        st.markdown('<div class="metric-card"><h3>mAP@0.5</h3><h2>33.1%</h2><p>Baseline: 21.3%</p></div>', unsafe_allow_html=True)
-    with c4:
-        st.markdown('<div class="metric-card"><h3>F1-Score</h3><h2>38.4%</h2><p>Baseline: 27.8%</p></div>', unsafe_allow_html=True)
+    metrics = [
+        ("Precision", "41.0%", "Baseline: 32.2%"),
+        ("Recall",    "36.2%", "Baseline: 24.4%"),
+        ("mAP@0.5",  "33.1%", "Baseline: 21.3%"),
+        ("F1-Score",  "38.4%", "Baseline: 27.8%"),
+    ]
+    for col, (label, value, sub) in zip([c1, c2, c3, c4], metrics):
+        with col:
+            st.markdown(f"""
+            <div class="metric-card">
+                <div class="metric-card-label">{label}</div>
+                <div class="metric-card-value">{value}</div>
+                <div class="metric-card-sub">{sub}</div>
+            </div>""", unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
-    # Per-class table card
-    st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-    st.subheader("Per-Class mAP@0.5 Performance Matrix")
+    # Per-class table
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">Per-Class mAP@0.5 Performance Matrix</div>', unsafe_allow_html=True)
     class_data = {
-        "Class": ["crack", "porosity", "undercut", "burn_through", "spatter", "overlap", "lack_of_fusion", "slag_inclusion"],
-        "Precision": [0.426, 0.334, 0.416, 0.582, 0.383, 0.320, 0.417, 0.402],
-        "Recall":    [0.500, 0.377, 0.320, 0.597, 0.291, 0.354, 0.286, 0.171],
-        "mAP@0.5":  [0.372, 0.312, 0.292, 0.611, 0.279, 0.294, 0.321, 0.170],
-        "Severity":  ["Critical","Medium","High","Critical","Low","Medium","Critical","High"],
+        "Class":       ["crack", "porosity", "undercut", "burn_through", "spatter", "overlap", "lack_of_fusion", "slag_inclusion"],
+        "Precision":   [0.426, 0.334, 0.416, 0.582, 0.383, 0.320, 0.417, 0.402],
+        "Recall":      [0.500, 0.377, 0.320, 0.597, 0.291, 0.354, 0.286, 0.171],
+        "mAP@0.5":    [0.372, 0.312, 0.292, 0.611, 0.279, 0.294, 0.321, 0.170],
+        "Severity":    ["Critical", "Medium", "High", "Critical", "Low", "Medium", "Critical", "High"],
     }
-    st.dataframe(pd.DataFrame(class_data), use_container_width=True)
+    st.dataframe(pd.DataFrame(class_data), use_container_width=True, hide_index=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
-    # Training plots card (if runs folder exists locally)
+    # Training plots
     if os.path.exists(RUNS_DIR):
-        st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-        st.subheader("Training Convergence Visualizations")
-        img_col1, img_col2 = st.columns(2)
+        st.markdown('<div class="card">', unsafe_allow_html=True)
+        st.markdown('<div class="section-label">Training Convergence Visualizations</div>', unsafe_allow_html=True)
+        img_col1, img_col2 = st.columns(2, gap="large")
         with img_col1:
-            st.markdown("### Confusion Matrix (Normalized)")
+            st.markdown('<p style="font-weight:600;color:#028174;margin-bottom:8px;">Confusion Matrix (Normalized)</p>', unsafe_allow_html=True)
             cm = os.path.join(RUNS_DIR, "confusion_matrix_normalized.png")
             if os.path.exists(cm):
                 st.image(cm, use_column_width=True)
         with img_col2:
-            st.markdown("### Training Loss & mAP Curves")
+            st.markdown('<p style="font-weight:600;color:#028174;margin-bottom:8px;">Training Loss & mAP Curves</p>', unsafe_allow_html=True)
             res = os.path.join(RUNS_DIR, "results.png")
             if os.path.exists(res):
                 st.image(res, use_column_width=True)
         st.markdown('</div>', unsafe_allow_html=True)
     else:
-        st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-        st.info("Training curve plots are only available when running locally after completing training.")
+        st.markdown('<div class="card">', unsafe_allow_html=True)
+        st.markdown("""
+        <div class="teal-info">
+            Training curve plots are only available when running locally after completing model training.
+            The plots include a normalized confusion matrix and convergence curves for loss and mAP.
+        </div>""", unsafe_allow_html=True)
         st.markdown('</div>', unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════════
 # TAB 3 — COMPLIANCE STANDARDS
 # ═══════════════════════════════════════════════════════════════════
 with tab3:
-    st.markdown('<div class="custom-card">', unsafe_allow_html=True)
-    st.subheader("Industrial Compliance Specifications")
-    st.write(
-        "The certification logic mirrors the acceptance criteria defined in "
-        "AWS D1.1 Structural Welding Code and ISO 5817 Quality Level B."
-    )
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">Industrial Compliance Specifications</div>', unsafe_allow_html=True)
+    st.markdown("""
+    <div class="teal-info" style="margin-bottom:20px;">
+        The certification logic mirrors the acceptance criteria defined in
+        <strong>AWS D1.1 Structural Welding Code</strong> and <strong>ISO 5817 Quality Level B</strong>.
+    </div>
+    """, unsafe_allow_html=True)
     st.markdown("""
 | Defect | AWS D1.1 Criterion | ISO 5817 Level B | System Rule |
 |---|---|---|---|
@@ -545,8 +899,12 @@ with tab3:
 | **Overlap** | Prohibited (structural) | Cosmetic only | FAIL if bbox > 15% weld width |
 | **Slag Inclusion** | Length <= 2.0 mm | Length <= 2.0 mm | FAIL if bbox > 15% weld width |
 | **Spatter** | Must be removed | Must be removed | Warning if count > 5 |
+    """)
+    st.markdown('</div>', unsafe_allow_html=True)
 
-### How to Read the PDF Certificate
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">How to Read the PDF Certificate</div>', unsafe_allow_html=True)
+    st.markdown("""
 1. **Header** — Specimen file name and image resolution
 2. **Status Badge** — Green (PASS) or Red (FAIL)
 3. **Failure Reasons** — Explicit rule triggered (e.g. "2 Crack(s) detected — Zero-Tolerance")
@@ -555,10 +913,13 @@ with tab3:
     """)
     st.markdown('</div>', unsafe_allow_html=True)
 
-# ── Footer ───────────────────────────────────────────────────────────────────
+# ── Footer ────────────────────────────────────────────────────────────────────
+# FIX #8: Styled footer with proper font size, muted color, top border divider.
 st.markdown("""
 <div class="app-footer">
-    <p>Weld Defect Detection and Quality Certification System • Version 1.2.0</p>
-    <p>Developed as an independent portfolio project by abhinand nair</p>
+    <p>Weld Defect Detection & Quality Certification System &nbsp;|&nbsp; Version 1.2.0</p>
+    <p>Developed by <strong style="color:#028174;">abhinand nair</strong> &nbsp;&mdash;&nbsp;
+    Independent Portfolio Project &nbsp;|&nbsp;
+    Models: YOLOv8 Nano (Baseline) &amp; YOLOv8 Small (Optimized, 100 Epochs, AdamW)</p>
 </div>
 """, unsafe_allow_html=True)

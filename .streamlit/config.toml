@@ -2,3 +2,10 @@
 headless = true
 port = 8501
 enableCORS = false
+
+[theme]
+primaryColor = "#028174"
+backgroundColor = "#FAFAF8"
+secondaryBackgroundColor = "#028174"
+textColor = "#1F2937"
+font = "sans serif"
